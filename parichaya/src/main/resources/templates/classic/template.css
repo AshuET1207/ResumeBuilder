@@ -1,0 +1,57 @@
+/* Classic: centered header, ruled section titles.
+   Only CSS 2.1 features: no flexbox, grid, var() or calc(). */
+
+body {
+  font-family: {{fontFamily}};
+  font-size: {{fontSize}}pt;
+  line-height: 1.4;
+  color: #222222;
+}
+
+.header {
+  text-align: center;
+  padding-bottom: 8pt;
+  margin-bottom: 10pt;
+  border-bottom: 1.5pt solid {{accent}};
+}
+.name {
+  margin: 0 0 2pt 0;
+  font-size: 2.3em;
+  line-height: 1.15;
+  font-weight: bold;
+  letter-spacing: 0.5pt;
+  color: #111111;
+}
+.headline { font-size: 1.15em; color: {{accent}}; margin-bottom: 4pt; }
+.contact { font-size: 0.92em; color: #444444; }
+.contact .sep { color: #999999; }
+
+.section { margin-bottom: 10pt; }
+.section-title {
+  margin: 0 0 5pt 0;
+  padding-bottom: 2pt;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.2pt;
+  color: {{accent}};
+  border-bottom: 0.75pt solid #bbbbbb;
+}
+
+.entry { margin-bottom: 7pt; }
+.entry-head { width: 100%; border-collapse: collapse; }
+.entry-head td { padding: 0; vertical-align: top; }
+.entry-meta { text-align: right; white-space: nowrap; padding-left: 10pt; }
+.entry-title { font-weight: bold; }
+.entry-sub { color: #333333; }
+.entry-dates { color: #444444; }
+.entry-location { color: #666666; font-size: 0.92em; }
+.entry-url { color: #555555; font-size: 0.92em; }
+.entry-desc { margin-top: 2pt; }
+
+ul.bullets { margin: 2pt 0 0 0; padding-left: 14pt; }
+ul.bullets li { margin: 0 0 1.5pt 0; }
+
+.summary { margin-bottom: 4pt; }
+.skill-row { margin-bottom: 2pt; }
+.skill-name { font-weight: bold; }

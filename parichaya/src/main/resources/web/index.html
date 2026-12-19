@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parichaya — Resume Builder</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand-block" href="#" aria-label="Parichaya home">
+        <span class="brand-mark"><span class="brand-mark__inner"></span></span>
+        <span class="brand-text"><strong>Parichaya</strong><span>Resume Builder</span></span>
+      </a>
+      <div id="status" class="chip chip-ok" aria-live="polite">Saved</div>
+      <div class="top-actions">
+        <button id="load-sample" class="top-button" type="button">Load Sample</button>
+        <button id="open-file" class="top-button" type="button">Open File</button>
+        <button id="save-file" class="top-button" type="button">Save File</button>
+        <button id="export-pdf" class="top-button primary-button" type="button">Export PDF</button>
+        <input id="file-input" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="alert" hidden></div>
+    <section class="controls-panel" aria-label="Resume design">
+      <div class="design-column">
+        <h2>Template</h2>
+        <div id="templates" class="template-grid" role="radiogroup" aria-label="Resume template"></div>
+      </div>
+      <div class="design-settings">
+        <label class="field-block"><span>Accent colour</span>
+          <span id="swatches" class="swatches" role="radiogroup" aria-label="Accent colour"></span>
+          <span class="swatch-custom"><input id="accent-custom" type="color" aria-label="Custom accent colour"></span>
+        </label>
+        <label class="field-block" for="font-select">Font
+          <select id="font-select"></select>
+        </label>
+        <div class="field-block">
+          <span>Font size</span>
+          <button id="size-down" type="button" aria-label="Decrease font size">−</button>
+          <output id="size-value">10 pt</output>
+          <button id="size-up" type="button" aria-label="Increase font size">+</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section id="editor" class="editor-panel" aria-label="Resume editor">
+        <div class="panel-header">
+          <h1>Profile</h1>
+          <span id="totals" class="muted"></span>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>Full name</span><input type="text" data-static data-path="profile.fullName" maxlength="10000" autocomplete="name"></label>
+          <label class="field"><span>Headline</span><input type="text" data-static data-path="profile.headline" maxlength="10000"></label>
+          <label class="field"><span>Email</span><input type="text" data-static data-path="profile.email" maxlength="10000" autocomplete="email"></label>
+          <label class="field"><span>Phone</span><input type="text" data-static data-path="profile.phone" maxlength="10000" autocomplete="tel"></label>
+          <label class="field"><span>Location</span><input type="text" data-static data-path="profile.location" maxlength="10000"></label>
+        </div>
+        <div class="section-toolbar">
+          <h2>Links</h2>
+          <button id="add-link" class="btn btn-outline btn-sm" type="button" data-action="add-link">Add link</button>
+        </div>
+        <div id="links-list"></div>
+        <div class="section-toolbar">
+          <h2>Sections <span id="sec-count"></span></h2>
+          <div class="menu-wrap">
+            <button class="btn btn-outline btn-sm" type="button" data-menu-toggle aria-expanded="false">Add section</button>
+            <div class="menu" role="menu" hidden></div>
+          </div>
+        </div>
+        <div id="sections-list" class="section-list"></div>
+        <div id="drop-overlay" class="drop-overlay" hidden>Drop a saved resume file to open it</div>
+      </section>
+
+      <section class="preview-panel" aria-label="Resume preview">
+        <div class="preview-bar">
+          <strong class="bar-label">Preview</strong>
+          <div class="seg" role="group" aria-label="Preview zoom">
+            <button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+            <button type="button" data-zoom="0.75" aria-pressed="false">75%</button>
+            <button type="button" data-zoom="1" aria-pressed="false">100%</button>
+            <button type="button" data-zoom="1.25" aria-pressed="false">125%</button>
+          </div>
+          <span id="pages" class="pages" aria-live="polite">1 page</span>
+        </div>
+        <div id="preview-error" class="preview-error" role="alert" hidden></div>
+        <div id="canvas" class="canvas">
+          <div id="zoomer" class="zoomer">
+            <div id="sheet" class="sheet"></div>
+          </div>
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-card"><h3>Your resume preview</h3><p>Add your profile and sections to get started.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

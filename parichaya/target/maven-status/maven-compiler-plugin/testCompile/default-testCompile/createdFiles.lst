@@ -1,0 +1,8 @@
+com\parichaya\AppTest.class
+com\parichaya\server\StaticHandlerTest.class
+com\parichaya\pdf\PdfExporterTest.class
+com\parichaya\render\HtmlEscaperTest.class
+com\parichaya\render\ResumeRendererTest.class
+com\parichaya\pdf\PageBreakTest.class
+com\parichaya\server\ApiHandlerTest.class
+com\parichaya\model\SaveLoadTest.class

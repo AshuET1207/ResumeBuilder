@@ -1,0 +1,52 @@
+/* Compact: split header, tinted heading bars, one-line entry headers, tight spacing.
+   Only CSS 2.1 features: no flexbox, grid, var() or calc(). */
+
+body {
+  font-family: {{fontFamily}};
+  font-size: {{fontSize}}pt;
+  line-height: 1.25;
+  color: #222222;
+}
+
+table.header { width: 100%; border-collapse: collapse; margin-bottom: 8pt; }
+table.header td { padding: 0 0 5pt 0; vertical-align: bottom; border-bottom: 2pt solid {{accent}}; }
+.header-contact { text-align: right; padding-left: 12pt; font-size: 0.88em; color: #333333; }
+.name {
+  margin: 0;
+  font-size: 1.9em;
+  line-height: 1.1;
+  font-weight: bold;
+  color: {{accent}};
+}
+.headline { font-size: 1em; color: #444444; }
+
+.section { margin-bottom: 6pt; }
+.section-title {
+  margin: 0 0 3pt 0;
+  padding: 1pt 0 1pt 5pt;
+  font-size: 0.95em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.6pt;
+  color: #111111;
+  background-color: {{accentTint}};
+  border-left: 3pt solid {{accent}};
+}
+
+.entry { margin-bottom: 4pt; }
+.entry-head { width: 100%; border-collapse: collapse; }
+.entry-head td { padding: 0; vertical-align: top; }
+.entry-meta { text-align: right; white-space: nowrap; padding-left: 8pt; }
+.entry-title { display: inline; font-weight: bold; }
+.entry-sub { display: inline; margin-left: 6pt; color: #444444; }
+.entry-dates { display: inline; color: #444444; font-size: 0.92em; }
+.entry-location { display: inline; margin-left: 6pt; color: #666666; font-size: 0.92em; }
+.entry-url { color: #555555; font-size: 0.9em; }
+.entry-desc { margin-top: 1pt; }
+
+ul.bullets { margin: 1pt 0 0 0; padding-left: 11pt; }
+ul.bullets li { margin: 0 0 0.5pt 0; }
+
+.summary { margin-bottom: 2pt; }
+.skill-row { margin-bottom: 1pt; }
+.skill-name { font-weight: bold; }
